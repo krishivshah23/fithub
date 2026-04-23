@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitHub - Your Fitness Journey Starts Here</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2c3e50 0%, #4a5470 100%); /* Deep space blue/grey */
+            --secondary-gradient: linear-gradient(45deg, #7868e6, #b8b8d1); /* Softer Purple to Blue */
+            --card-bg: rgba(255, 255, 255, 0.1); /* More transparent for better glass effect */
+            --card-border: rgba(255, 255, 255, 0.2);
+            --text-color: #e0e0e0; /* Lighter text for contrast on dark background */
+            --heading-color: #ffffff;
+            --accent-color: #3498db; /* Highlight color - vibrant blue */
+            --success-color: #2ecc71;
+            --warning-color: #f1c40f;
+            --danger-color: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif; /* Primary body font */
+            background: var(--primary-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px; /* More vertical padding */
+        }
+
+        .header {
+            text-align: center;
+            color: var(--heading-color);
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-family: 'Poppins', sans-serif; /* Heading font */
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.4); /* Stronger text shadow */
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Slightly wider minmax for cards */
+            gap: 25px; /* Increased gap */
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px; /* More rounded corners */
+            padding: 30px; /* Increased padding */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); /* Stronger, more diffused shadow */
+            backdrop-filter: blur(12px) saturate(180%); /* Stronger blur, added saturation */
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid var(--card-border);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02); /* More pronounced lift and slight scale */
+            box-shadow: 0 12px 48px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .card h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--heading-color); /* White headings on cards */
+            margin-bottom: 20px; /* More space */
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.7rem; /* Larger card titles */
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .card h3 i { /* Icon styling inside h3 */
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 22px; /* Slightly taller */
+            background: rgba(255, 255, 255, 0.15); /* Lighter background for bar */
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 15px 0 8px;
+            border: 1px solid var(--card-border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2ecc71, #27ae60);
+            border-radius: 12px;
+            transition: width 0.6s ease-out; /* Smoother progress animation */
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around; /* Space out stats evenly */
+            margin: 20px 0;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255,255,255,0.1); /* Subtle divider */
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat {
+            text-align: center;
+            flex: 1; /* Make stats take equal width */
+            padding: 0 10px;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem; /* Larger numbers */
+            font-weight: 700;
+            color: var(--heading-color); /* White numbers */
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-color); /* Lighter label text */
+            opacity: 0.8;
+        }
+
+        .btn {
+            background: var(--secondary-gradient);
+            color: white;
+            border: none;
+            padding: 14px 28px; /* Slightly larger buttons */
+            border-radius: 30px; /* More rounded */
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 10px 5px; /* Adjust margin */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-decoration: none; /* For button links */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            align-self: center; /* Center buttons in flex container */
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.01); /* More pronounced lift and slight scale */
+            box-shadow: 0 6px 20px rgba(120, 104, 230, 0.4); /* Softer accent color shadow */
+            background: linear-gradient(45deg, #b8b8d1, #7868e6); /* Invert gradient on hover */
+        }
+        
+        .btn i {
+            font-size: 1.1em;
+        }
+
+        .workout-plan {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .workout-item {
+            background: rgba(255, 255, 255, 0.08); /* Lighter background for list items */
+            margin: 10px 0;
+            padding: 18px 20px; /* More padding */
+            border-radius: 12px;
+            border-left: 5px solid var(--accent-color); /* Stronger accent line */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            color: var(--text-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .workout-item span:first-child {
+            font-weight: 700;
+        }
+        .workout-item span:last-child {
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+
+        .food-log {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin: 10px 0;
+            color: var(--text-color);
+            font-size: 1.05rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .food-log strong {
+            color: var(--heading-color);
+            font-weight: 700;
+        }
+
+        .calorie-counter {
+            display: flex;
+            /* UPDATED: Changed to a vertical layout */
+            flex-direction: column; 
+            align-items: center;
+            gap: 15px; /* Adds space between vertical items */
+            /* UPDATED: Changed color to match other UI elements */
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(142, 68, 173, 0.4);
+        }
+        
+        /* NEW: Rule to center text inside the calorie counter items */
+        .calorie-counter > div {
+            text-align: center;
+        }
+
+        .calorie-counter h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+        .calorie-counter p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .achievement {
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            color: #333;
+            padding: 8px 18px;
+            border-radius: 25px;
+            margin: 6px;
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 3px 12px rgba(241, 196, 15, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+        .achievement:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.6);
+        }
+
+        .health-status {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .health-metric {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            color: var(--text-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .health-metric h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--heading-color);
+        }
+        .health-metric .stat-number {
+            font-size: 2rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #2c3e50;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            animation: slideIn 0.3s ease-out;
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+        }
+        .modal-content h3 {
+            color: var(--heading-color);
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-content h3 i {
+            color: var(--accent-color);
+        }
+
+        .close {
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s ease;
+        }
+        .close:hover {
+            color: white;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            font-size: 1.05rem;
+            background-color: rgba(255,255,255,0.1);
+            color: var(--heading-color);
+            transition: border-color 0.2s ease;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+
+        .transformation-preview {
+            background: linear-gradient(135deg, #8e44ad, #3498db);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(142, 68, 173, 0.4);
+        }
+        .transformation-preview h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .transformation-preview p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .nav-tab {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: var(--accent-color);
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+        
+        #image-preview {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-top: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 2px solid var(--accent-color);
+            display: block;
+        }
+        
+        #image-analysis-result {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+            color: var(--text-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        #image-analysis-result h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--heading-color);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        #image-analysis-result p {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        #image-analysis-result strong {
+            color: var(--heading-color);
+            font-weight: 700;
+            display: inline-block;
+            width: 100px;
+        }
+
+        .upload-btn-wrapper {
+             text-align: center;
+             margin-top: 20px;
+        }
+
+        .info-box, .warning-box {
+            padding: 18px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-size: 1.05rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .info-box {
+            background: rgba(52, 152, 219, 0.15);
+            border-left: 5px solid var(--accent-color);
+            color: var(--text-color);
+        }
+        .info-box strong {
+            color: var(--heading-color);
+        }
+        .info-box i {
+            color: var(--accent-color);
+            font-size: 1.3em;
+            margin-top: 2px;
+        }
+
+        .warning-box {
+            background: rgba(241, 196, 15, 0.15);
+            border-left: 5px solid var(--warning-color);
+            color: var(--text-color);
+        }
+        .warning-box strong {
+            color: var(--heading-color);
+        }
+        .warning-box i {
+            color: var(--warning-color);
+            font-size: 1.3em;
+            margin-top: 2px;
+        }
+
+        .text-accent { color: var(--accent-color); }
+        .text-success { color: var(--success-color); }
+        .text-warning { color: var(--warning-color); }
+        .text-danger { color: var(--danger-color); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translate(-50%, -60%); }
+            to { opacity: 1; transform: translate(-50%, -50%); }
+        }
+
+        @media (max-width: 992px) {
+            .header h1 { font-size: 3rem; }
+            .header p { font-size: 1.1rem; }
+            .dashboard {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+            }
+            .card h3 { font-size: 1.5rem; }
+            .card { padding: 25px; }
+            .stat-number { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 15px 0; }
+            .container { padding: 15px; }
+            .header h1 { font-size: 2.5rem; }
+            .header p { font-size: 1rem; }
+            .dashboard {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .nav-tabs { gap: 8px; }
+            .nav-tab {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+            .card { padding: 20px; }
+            .card h3 { font-size: 1.3rem; }
+            .stat-number { font-size: 1.4rem; }
+            .stat-label { font-size: 0.85rem; }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+            .calorie-counter p { font-size: 1.8rem; }
+            .health-status { grid-template-columns: 1fr; }
+            .modal-content {
+                width: 95%;
+                padding: 25px;
+            }
+            .modal-content h3 { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 2rem; }
+            .header p { font-size: 0.9rem; }
+            .nav-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-tab {
+                width: 80%;
+                margin: 5px 0;
+            }
+            .card h3 {
+                font-size: 1.2rem;
+                flex-wrap: wrap;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 0;
+            }
+            .stat { padding: 0; }
+            .workout-item, .food-log, .info-box, .warning-box {
+                font-size: 0.95rem;
+                padding: 15px;
+            }
+            .calorie-counter p { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-dumbbell"></i> FitHub</h1>
+            <p>Your AI-Powered Fitness Companion</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('dashboard', event)"><i class="fas fa-tachometer-alt"></i> Dashboard</button>
+            <button class="nav-tab" onclick="showTab('workout', event)"><i class="fas fa-running"></i> Workout</button>
+            <button class="nav-tab" onclick="showTab('nutrition', event)"><i class="fas fa-apple-alt"></i> Nutrition</button>
+            <button class="nav-tab" onclick="showTab('posture', event)"><i class="fas fa-child"></i> Posture</button>
+            <button class="nav-tab" onclick="showTab('health', event)"><i class="fas fa-heartbeat"></i> Health</button>
+            <button class="nav-tab" onclick="showTab('profile', event)"><i class="fas fa-user"></i> Profile</button>
+        </div>
+
+        <div id="dashboard" class="tab-content active"></div>
+        <div id="workout" class="tab-content"></div>
+        <div id="nutrition" class="tab-content"></div>
+        <div id="posture" class="tab-content"></div>
+        <div id="health" class="tab-content"></div>
+        <div id="profile" class="tab-content"></div>
+    </div>
+
+    <div id="foodModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFoodModal()">&times;</span>
+            <h3><i class="fas fa-apple-alt"></i> Log Food with AI</h3>
+            <div class="input-group">
+                <label for="food-description">Describe your food:</label>
+                <input type="text" id="food-description" placeholder="e.g., grilled chicken breast with vegetables">
+            </div>
+            <button class="btn" onclick="analyzeFoodWithAI()"><i class="fas fa-brain"></i> Analyze with AI</button>
+            
+            <div id="ai-analysis" style="display: none; margin-top: 25px; padding: 20px; background: rgba(0,0,0,0.2); border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+                <h4 style="font-family: 'Poppins', sans-serif;">AI Analysis:</h4>
+                <p><strong>Calories:</strong> <span id="estimated-calories">0</span></p>
+                <p><strong>Protein:</strong> <span id="estimated-protein">0g</span></p>
+                <p><strong>Carbs:</strong> <span id="estimated-carbs">0g</span></p>
+                <p><strong>Fat:</strong> <span id="estimated-fat">0g</span></p>
+                <button class="btn" onclick="saveFoodLog()" style="margin-top: 15px;"><i class="fas fa-save"></i> Save to Log</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Navigation
+        function showTab(tabName, event) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // --- MOCKUP DATA AND TEMPLATES ---
+        const MOCK_DATA = {
+            dashboard: `
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Daily Progress</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number" id="steps">8,456</div>
+                            <div class="stat-label">Steps</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="calories-burned">420</div>
+                            <div class="stat-label">Calories Burned</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="active-minutes">45</div>
+                            <div class="stat-label">Active Minutes</div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-color); margin-bottom: 5px;">Steps Goal Progress</p>
+                        <div class="progress-bar">
+                            <div id="steps-progress" class="progress-fill" style="width: 84%">84%</div>
+                        </div>
+                        <small id="steps-label" style="color: var(--text-color); opacity: 0.8;">8,456 / 10,000 steps</small>
+                    </div>
+                    <button class="btn" onclick="updateProgress()"><i class="fas fa-sync-alt"></i> Sync Wearable Data</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-trophy"></i> Achievements & Streaks</h3>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-number" id="streak">7</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="level">12</div>
+                            <div class="stat-label">Level</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="points">2,340</div>
+                            <div class="stat-label">Points</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <span class="achievement"> Week Warrior</span>
+                        <span class="achievement"> Strength Builder</span>
+                        <span class="achievement"> Healthy Eater</span>
+                    </div>
+                    <button class="btn" onclick="viewChallenges()"><i class="fas fa-medal"></i> Join New Challenge</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-magic"></i> AI Transformation Preview</h3>
+                    <div class="transformation-preview">
+                        <p>Based on your current progress and goals:</p>
+                        <h4>Predicted 3-Month Transformation</h4>
+                        <div style="margin: 15px 0; text-align: left; padding-left: 10%;">
+                            <p> Improved endurance: <span class="text-success">+25%</span></p>
+                            <p> Strength gains: <span class="text-success">+18%</span></p>
+                            <p> Weight loss: <span class="text-success">8-12 lbs</span></p>
+                            <p> Heart health: <span class="text-success">Excellent</span></p>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="generateTransformation()"><i class="fas fa-wand-magic-sparkles"></i> Update Prediction</button>
+                </div>
+            `,
+            workout: `
+                <div class="card">
+                    <h3><i class="fas fa-dumbbell"></i> Today's AI Workout Plan</h3>
+                    <ul class="workout-plan" id="workout-plan">
+                        <li class="workout-item"><span>Push-ups</span><span>3 sets × 12 reps</span></li>
+                        <li class="workout-item"><span>Squats</span><span>3 sets × 15 reps</span></li>
+                        <li class="workout-item"><span>Plank</span><span>3 sets × 30 seconds</span></li>
+                        <li class="workout-item"><span>Mountain Climbers</span><span>3 sets × 20 reps</span></li>
+                    </ul>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                        <button class="btn" onclick="generateWorkout()"><i class="fas fa-plus-circle"></i> Generate New Workout</button>
+                        <button class="btn" onclick="startWorkout()"><i class="fas fa-play-circle"></i> Start Workout</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-history"></i> Workout History</h3>
+                    <div class="stats">
+                        <div class="stat"><div class="stat-number">23</div><div class="stat-label">This Month</div></div>
+                        <div class="stat"><div class="stat-number">4.2</div><div class="stat-label">Avg Rating</div></div>
+                        <div class="stat"><div class="stat-number">156</div><div class="stat-label">Total Minutes</div></div>
+                    </div>
+                    <div>
+                        <p style="color: var(--text-color); margin-bottom: 5px;">Progress Trend</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 78%; background: linear-gradient(90deg, #2ecc71, #27ae60);">78%</div>
+                        </div>
+                        <small style="color: var(--text-color); opacity: 0.8;"><i class="fas fa-arrow-up text-success"></i> 15% improvement this month</small>
+                    </div>
+                    <button class="btn" onclick="viewWorkoutLogs()"><i class="fas fa-clipboard-list"></i> View Logs</button>
+                </div>
+            `,
+            nutrition: `
+                <div class="card">
+                    <h3><i class="fas fa-utensils"></i> AI Calorie Tracker</h3>
+                    <div class="calorie-counter">
+                        <div><h4>Consumed</h4><p id="calories-consumed">1,445</p></div>
+                        <div><h4>Goal</h4><p>2,000</p></div>
+                        <div><h4>Remaining</h4><p id="calories-remaining">555</p></div>
+                    </div>
+                    <button class="btn" onclick="logFood()"><i class="fas fa-keyboard"></i> Log Food via Text</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-camera"></i> Scan Your Meal</h3>
+                    <p style="color: var(--text-color);">Upload a photo for an instant nutritional analysis.</p>
+                    <input type="file" id="food-image-upload" accept="image/*" style="display: none;">
+                    <div class="upload-btn-wrapper">
+                         <label for="food-image-upload" class="btn"><i class="fas fa-upload"></i> Upload Food Photo</label>
+                    </div>
+                    <div id="image-analysis-container" style="display: none;">
+                        <img id="image-preview" src="#" alt="Food Preview">
+                        <div id="image-analysis-result">
+                            <h4><i class="fas fa-brain"></i> AI Analysis:</h4>
+                            <p><strong>Calories:</strong> <span id="image-est-calories">0</span></p>
+                            <p><strong>Protein:</strong> <span id="image-est-protein">0g</span></p>
+                            <p><strong>Carbs:</strong> <span id="image-est-carbs">0g</span></p>
+                            <p><strong>Fat:</strong> <span id="image-est-fat">0g</span></p>
+                            <button class="btn" onclick="saveImageLog()"><i class="fas fa-save"></i> Save to Log</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-list-alt"></i> Today's Nutrition</h3>
+                    <div id="daily-food-log">
+                        <div class="food-log"><strong>Breakfast:</strong> Oatmeal with berries (320 cal)</div>
+                        <div class="food-log"><strong>Lunch:</strong> Grilled chicken salad (485 cal)</div>
+                        <div class="food-log"><strong>Snack:</strong> Greek yogurt (150 cal)</div>
+                        <div class="food-log"><strong>Dinner:</strong> Salmon with vegetables (490 cal)</div>
+                    </div>
+                    <div class="info-box" style="margin-top: 20px;">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>AI Suggestion:</strong> 
+                            <span class="text-accent">Great protein intake! Consider adding healthy fats like avocado.</span>
+                        </div>
+                    </div>
+                </div>
+            `,
+            // NEW MOCK DATA FOR POSTURE TAB
+            posture: `
+                <div class="card">
+                    <h3><i class="fas fa-child"></i> Live AI Posture Corrector</h3>
+                    <p style="margin-bottom: 20px;">Allow camera access and get real-time feedback on your posture.</p>
+                    <div style="background: rgba(0,0,0,0.2); border-radius: 15px; padding: 15px; margin-bottom: 20px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.2);">
+                        <video id="posture-video" autoplay playsinline muted style="width:100%; border-radius:15px; transform: scaleX(-1);"></video>
+                    </div>
+                    <div id="posture-feedback" class="info-box">
+                        <i class="fas fa-robot"></i>
+                        <div><strong>AI Feedback:</strong> <span id="feedback-text">Waiting to start camera...</span></div>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                        <button class="btn" onclick="startPostureCamera()"><i class="fas fa-video"></i> Start Camera</button>
+                        <button class="btn" onclick="stopPostureCamera()"><i class="fas fa-video-slash"></i> Stop Camera</button>
+                    </div>
+                </div>
+            `,
+            health: `
+                <div class="card">
+                    <h3><i class="fas fa-heartbeat"></i> Health Monitoring</h3>
+                    <div class="health-status">
+                        <div class="health-metric"><h4>Heart Rate</h4><div class="stat-number">72</div><div class="stat-label">BPM</div></div>
+                        <div class="health-metric"><h4>Sleep Quality</h4><div class="stat-number">8.2</div><div class="stat-label">Hours</div></div>
+                        <div class="health-metric"><h4>Stress Level</h4><div class="stat-number">Low</div><div class="stat-label">Today</div></div>
+                        <div class="health-metric"><h4>Hydration</h4><div class="stat-number">1.8L</div><div class="stat-label">Water</div></div>
+                    </div>
+                    <button class="btn" onclick="healthCheckup()"><i class="fas fa-robot"></i> AI Health Checkup</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-magnifying-glass"></i> Health Insights</h3>
+                    <div class="info-box">
+                        <i class="fas fa-check-circle"></i>
+                        <div><strong>All systems normal!</strong><p style="margin-top: 5px;">Your health metrics are in optimal ranges.</p></div>
+                    </div>
+                    <div class="warning-box">
+                        <i class="fas fa-bell"></i>
+                        <div><strong>Reminder:</strong><p style="margin-top: 5px;">You haven't logged water in 3 hours. Stay hydrated!</p></div>
+                    </div>
+                    <button class="btn" onclick="setHealthReminders()"><i class="fas fa-clock"></i> Set Health Reminders</button>
+                </div>
+            `,
+            profile: `
+                <div class="card">
+                    <h3><i class="fas fa-user-circle"></i> User Profile</h3>
+                    <div class="stats">
+                        <div class="stat"><div class="stat-number">25</div><div class="stat-label">Age</div></div>
+                        <div class="stat"><div class="stat-number">70kg</div><div class="stat-label">Weight</div></div>
+                        <div class="stat"><div class="stat-number">175cm</div><div class="stat-label">Height</div></div>
+                    </div>
+                    <div style="margin: 20px 0; color: var(--text-color);">
+                        <h4 style="color: var(--heading-color); margin-bottom: 10px; font-family: 'Poppins', sans-serif;">Current Goals:</h4>
+                        <p style="margin-bottom: 5px;"><i class="fas fa-bullseye text-accent" style="margin-right: 8px;"></i> Lose 5kg in 3 months</p>
+                        <p style="margin-bottom: 5px;"><i class="fas fa-bullseye text-accent" style="margin-right: 8px;"></i> Run 5K without stopping</p>
+                        <p><i class="fas fa-bullseye text-accent" style="margin-right: 8px;"></i> Build upper body strength</p>
+                    </div>
+                    <button class="btn" onclick="editProfile()"><i class="fas fa-edit"></i> Edit Profile</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-link"></i> Connected Devices</h3>
+                    <div style="margin: 20px 0;">
+                        <div class="food-log" style="background: rgba(46, 204, 113, 0.15);"><i class="fas fa-watch text-success" style="margin-right: 10px;"></i> Apple Watch Series 8 - <span class="text-success">Connected</span></div>
+                        <div class="food-log" style="background: rgba(241, 196, 15, 0.15);"><i class="fas fa-mobile-alt text-warning" style="margin-right: 10px;"></i> Fitbit Charge 5 - <span class="text-warning">Not Connected</span></div>
+                    </div>
+                    <button class="btn" onclick="connectDevice()"><i class="fas fa-plug"></i> Connect New Device</button>
+                </div>
+            `
+        };
+
+        // --- GLOBAL VARIABLES FOR NEW FEATURE ---
+        let postureStream = null;
+        let postureInterval = null;
+
+
+        // --- GLOBAL FUNCTIONS ---
+        function updateProgress() {
+            const steps = document.getElementById('steps');
+            const calories = document.getElementById('calories-burned');
+            const minutes = document.getElementById('active-minutes');
+            
+            steps.textContent = (Math.floor(Math.random() * 2000) + 8000).toLocaleString();
+            calories.textContent = (Math.floor(Math.random() * 200) + 400).toLocaleString();
+            minutes.textContent = (Math.floor(Math.random() * 30) + 30).toLocaleString();
+            
+            const stepsGoal = 10000;
+            const currentSteps = parseInt(steps.textContent.replace(/,/g, ''));
+            const progress = Math.min(100, (currentSteps / stepsGoal) * 100);
+            
+            document.getElementById('steps-progress').style.width = `${progress}%`;
+            document.getElementById('steps-progress').textContent = `${Math.floor(progress)}%`;
+            document.getElementById('steps-label').textContent = `${currentSteps.toLocaleString()} / 10,000 steps`;
+
+            alert('✅ Wearable data synced successfully!');
+        }
+
+        function viewChallenges() {
+            alert('🏆 Available Challenges:\n\n• 7-Day Step Challenge\n• Monthly Weight Loss Challenge\n• Strength Building Challenge\n• Hydration Challenge\n\nJoin now to earn rewards!');
+        }
+
+        function generateTransformation() {
+            alert('🔮 AI is analyzing your data...\n\nUpdated Prediction:\n• Endurance: +30% improvement\n• Strength: +22% increase\n• Weight loss: 10-15 lbs\n• Overall health score: Excellent+');
+        }
+
+        function generateWorkout() {
+            const workouts = [['Burpees', '3 sets × 10 reps'],['Jumping Jacks', '3 sets × 30 reps'],['Lunges', '3 sets × 12 reps each leg'],['Russian Twists', '3 sets × 20 reps'],['High Knees', '3 sets × 30 seconds'],['Wall Sit', '3 sets × 45 seconds']];
+            const workoutPlan = document.getElementById('workout-plan');
+            workoutPlan.innerHTML = '';
+            
+            const selectedWorkouts = [];
+            while (selectedWorkouts.length < 4) {
+                const workout = workouts[Math.floor(Math.random() * workouts.length)];
+                if (!selectedWorkouts.some(item => item[0] === workout[0])) {
+                    selectedWorkouts.push(workout);
+                }
+            }
+            
+            selectedWorkouts.forEach(workout => {
+                const li = document.createElement('li');
+                li.className = 'workout-item';
+                li.innerHTML = `<span>${workout[0]}</span><span>${workout[1]}</span>`;
+                workoutPlan.appendChild(li);
+            });
+            alert('New AI workout plan generated!');
+        }
+
+        function startWorkout() { alert('🏋️‍♀️ Starting your workout session!'); }
+        function viewWorkoutLogs() { alert('📊 Displaying detailed workout history.'); }
+        function healthCheckup() { alert('🔍 AI Health Checkup Complete!'); }
+        function setHealthReminders() { alert('⏰ Health Reminders Set!'); }
+        function editProfile() { alert('👤 Opening Profile Editor...'); }
+        function connectDevice() { alert('📱 Searching for new devices...'); }
+
+        function logFood() { document.getElementById('foodModal').style.display = 'block'; }
+        function closeFoodModal() {
+            document.getElementById('foodModal').style.display = 'none';
+            document.getElementById('ai-analysis').style.display = 'none';
+            document.getElementById('food-description').value = '';
+        }
+
+        function analyzeFoodWithAI() {
+            if (!document.getElementById('food-description').value) {
+                alert('Please describe your food first!');
+                return;
+            }
+            
+            document.getElementById('estimated-calories').textContent = Math.floor(Math.random() * 500) + 150;
+            document.getElementById('estimated-protein').textContent = (Math.floor(Math.random() * 40) + 5) + 'g';
+            document.getElementById('estimated-carbs').textContent = (Math.floor(Math.random() * 60) + 10) + 'g';
+            document.getElementById('estimated-fat').textContent = (Math.floor(Math.random() * 30) + 5) + 'g';
+            
+            document.getElementById('ai-analysis').style.display = 'block';
+        }
+        
+        function updateCalorieCount(newCalories) {
+            const currentCaloriesEl = document.getElementById('calories-consumed');
+            const remainingCaloriesEl = document.getElementById('calories-remaining');
+            
+            const currentCalories = parseInt(currentCaloriesEl.textContent.replace(/,/g, ''));
+            const totalCalories = currentCalories + newCalories;
+            
+            currentCaloriesEl.textContent = totalCalories.toLocaleString();
+            remainingCaloriesEl.textContent = (2000 - totalCalories).toLocaleString();
+        }
+
+        function saveFoodLog() {
+            const newCalories = parseInt(document.getElementById('estimated-calories').textContent);
+            updateCalorieCount(newCalories);
+            closeFoodModal();
+            alert('✅ Food logged successfully!');
+        }
+
+        function saveImageLog() {
+            const newCalories = parseInt(document.getElementById('image-est-calories').textContent);
+            updateCalorieCount(newCalories);
+
+            document.getElementById('image-analysis-container').style.display = 'none';
+            document.getElementById('food-image-upload').value = '';
+
+            alert('✅ Scanned meal logged successfully!');
+        }
+        
+        function setupImageUploader() {
+            const foodImageUpload = document.getElementById('food-image-upload');
+            if (!foodImageUpload) return;
+            
+            foodImageUpload.addEventListener('change', function(event) {
+                if (event.target.files && event.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        document.getElementById('image-preview').src = e.target.result;
+                        document.getElementById('image-analysis-container').style.display = 'block';
+                        
+                        setTimeout(() => {
+                            document.getElementById('image-est-calories').textContent = Math.floor(Math.random() * 500) + 150;
+                            document.getElementById('image-est-protein').textContent = (Math.floor(Math.random() * 40) + 5) + 'g';
+                            document.getElementById('image-est-carbs').textContent = (Math.floor(Math.random() * 60) + 10) + 'g';
+                            document.getElementById('image-est-fat').textContent = (Math.floor(Math.random() * 30) + 5) + 'g';
+                        }, 1000);
+                    };
+                    reader.readAsDataURL(event.target.files[0]);
+                }
+            });
+        }
+        
+        // --- NEW FUNCTIONS FOR POSTURE CORRECTOR ---
+        async function startPostureCamera() {
+            const video = document.getElementById('posture-video');
+            const feedbackText = document.getElementById('feedback-text');
+            
+            if (postureStream) {
+                stopPostureCamera(); // Stop existing stream before starting a new one
+            }
+
+            try {
+                postureStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = postureStream;
+                feedbackText.textContent = 'Camera started. Hold your position...';
+
+                // Simulate AI feedback
+                const feedbackOptions = ["Great posture!", "Shoulders back, please.", "Keep your head up.", "Avoid slouching forward.", "Chin up!", "Your posture is looking good."];
+                postureInterval = setInterval(() => {
+                    const randomIndex = Math.floor(Math.random() * feedbackOptions.length);
+                    feedbackText.textContent = feedbackOptions[randomIndex];
+                }, 5000); // Update every 5 seconds
+
+            } catch (err) {
+                console.error("Error accessing camera: ", err);
+                feedbackText.textContent = 'Camera access denied. Please allow permission.';
+                alert('Error: Could not access the camera. Please ensure you have given permission in your browser.');
+            }
+        }
+
+        function stopPostureCamera() {
+            const video = document.getElementById('posture-video');
+            const feedbackText = document.getElementById('feedback-text');
+
+            if (postureStream) {
+                postureStream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+                postureStream = null;
+
+                if (postureInterval) {
+                    clearInterval(postureInterval);
+                    postureInterval = null;
+                }
+                
+                feedbackText.textContent = 'Camera stopped.';
+            }
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            // Populate all tabs with content
+            document.getElementById('dashboard').innerHTML = `<div class="dashboard">${MOCK_DATA.dashboard}</div>`;
+            document.getElementById('workout').innerHTML = `<div class="dashboard">${MOCK_DATA.workout}</div>`;
+            document.getElementById('nutrition').innerHTML = `<div class="dashboard">${MOCK_DATA.nutrition}</div>`;
+            document.getElementById('posture').innerHTML = `<div class="dashboard">${MOCK_DATA.posture}</div>`;
+            document.getElementById('health').innerHTML = `<div class="dashboard">${MOCK_DATA.health}</div>`;
+            document.getElementById('profile').innerHTML = `<div class="dashboard">${MOCK_DATA.profile}</div>`;
+            
+            // Setup listeners after content is added
+            setupImageUploader();
+
+            // Simulate real-time updates for steps every 30 seconds
+            setInterval(() => {
+                if (document.querySelector('.tab-content.active').id === 'dashboard') {
+                    const stepsEl = document.getElementById('steps');
+                    const currentSteps = parseInt(stepsEl.textContent.replace(/,/g, ''));
+                    const newSteps = currentSteps + Math.floor(Math.random() * 50);
+                    
+                    stepsEl.textContent = newSteps.toLocaleString();
+                    
+                    const stepsGoal = 10000;
+                    const progress = Math.min(100, (newSteps / stepsGoal) * 100);
+                    document.getElementById('steps-progress').style.width = `${progress}%`;
+                    document.getElementById('steps-progress').textContent = `${Math.floor(progress)}%`;
+                    document.getElementById('steps-label').textContent = `${newSteps.toLocaleString()} / 10,000 steps`;
+                }
+            }, 30000);
+        };
+    </script>
+</body>
+</html>
